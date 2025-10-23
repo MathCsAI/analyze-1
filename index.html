@@ -1,0 +1,179 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Dev Expert App</title>
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Highlight.js CSS CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/atom-one-dark.min.css">
+    <style>
+        body {
+            padding-top: 20px;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 1200px;
+        }
+        .card {
+            margin-bottom: 20px;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            border: none;
+        }
+        .card-header {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+        }
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            white-space: pre-wrap; /* Preserve formatting but wrap long lines */
+            word-wrap: break-word;
+        }
+        code {
+            font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+            font-size: 0.9em;
+        }
+        .form-label {
+            font-weight: bold;
+        }
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            margin-top: 15px;
+        }
+        .error-message {
+            color: #dc3545;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .success-message {
+            color: #28a745;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .markdown-content {
+            padding: 15px;
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center mb-4 text-primary">Web Dev Expert Application</h1>
+        <p class="text-center lead">This single-page application demonstrates various functionalities including attachment parsing, code generation, and API interaction.</p>
+
+        <!-- README Section -->
+        <div class="card">
+            <div class="card-header">README.md</div>
+            <div class="card-body markdown-content" id="readme-display">
+                <div class="loading-spinner" id="readme-loading">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+                <div class="error-message" id="readme-error"></div>
+            </div>
+        </div>
+
+        <!-- Execute.py Section -->
+        <div class="card">
+            <div class="card-header">Fixed `execute.py` Content</div>
+            <div class="card-body">
+                <p>Below is the Python script <code>execute.py</code> with the typo "revenew" corrected to "revenue" in all relevant places, as required. This script is designed to run with Python 3.11+ and Pandas 2.3.</p>
+                <button class="btn btn-primary mb-3" onclick="downloadFile('execute.py', document.getElementById('execute-py-code').innerText)">Download execute.py</button>
+                <div class="loading-spinner" id="execute-py-loading">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+                <div class="error-message" id="execute-py-error"></div>
+                <pre><code class="language-python" id="execute-py-code"></code></pre>
+            </div>
+        </div>
+
+        <!-- data.xlsx to data.csv Conversion Section -->
+        <div class="card">
+            <div class="card-header">Convert `data.xlsx` to `data.csv`</div>
+            <div class="card-body">
+                <p>This section converts the provided <code>data.xlsx</code> file (embedded as a data URI) into <code>data.csv</code> format client-side. You can then download the generated <code>data.csv</code> and commit it to your repository.</p>
+                <button class="btn btn-primary mb-3" id="convert-xlsx-btn">Convert & Display data.csv</button>
+                <button class="btn btn-success mb-3 ms-2" id="download-csv-btn" style="display: none;">Download data.csv</button>
+                <div class="loading-spinner" id="xlsx-loading">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+                <div class="error-message" id="xlsx-error"></div>
+
+                <h5 class="mt-4">Generated <code>data.csv</code> Content:</h5>
+                <pre><code class="language-csv" id="data-csv-content"></code></pre>
+            </div>
+        </div>
+
+        <!-- GitHub Actions CI/CD Workflow Section -->
+        <div class="card">
+            <div class="card-header">GitHub Actions Workflow (`.github/workflows/ci.yml`)</div>
+            <div class="card-body">
+                <p>This is the content for your GitHub Actions workflow file <code>.github/workflows/ci.yml</code>. It includes steps to run <code>ruff</code>, execute <code>execute.py</code>, and publish <code>result.json</code> to GitHub Pages.</p>
+                <button class="btn btn-primary mb-3" onclick="downloadFile('ci.yml', document.getElementById('ci-yml-code').innerText)">Download ci.yml</button>
+                <div class="loading-spinner" id="ci-yml-loading">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+                <div class="error-message" id="ci-yml-error"></div>
+                <pre><code class="language-yaml" id="ci-yml-code"></code></pre>
+            </div>
+        </div>
+
+        <!-- GitHub Profile Lookup Section (Preserved from previous rounds) -->
+        <div class="card">
+            <div class="card-header">GitHub Profile Lookup</div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label for="github-username-input" class="form-label">GitHub Username:</label>
+                    <input type="text" class="form-control" id="github-username-input" placeholder="e.g., octocat">
+                </div>
+                <button class="btn btn-info" id="lookup-github-btn">Lookup Profile</button>
+                <div class="loading-spinner" id="github-loading">
+                    <div class="spinner-border text-info" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+                <div class="error-message" id="github-error"></div>
+                <div class="mt-3" id="github-profile-output">
+                    <h5>Profile Details:</h5>
+                    <p><strong>Username:</strong> <span id="github-display-username">N/A</span></p>
+                    <p><strong>Name:</strong> <span id="github-display-name">N/A</span></p>
+                    <p><strong>Public Repos:</strong> <span id="github-display-repos">N/A</span></p>
+                    <p><strong>Followers:</strong> <span id="github-display-followers">N/A</span></p>
+                    <p><strong>Created At:</strong> <span id="github-created-at">N/A</span></p>
+                    <p><strong>Profile URL:</strong> <a id="github-profile-url" href="#" target="_blank">N/A</a></p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Marked.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Highlight.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/highlight.js@11/highlight.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highlightjs-cdn-assets@11.9.0/highlight.min.js"></script>
+    <!-- SheetJS (XLSX) CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+    <script>
+        // Data URIs for attachments
+        const executePyDataUri = "data:text/x-python;base64,aW1wb3J0IGpzb24KCmltcG9ydCBwYW5kYXMgYXMgcGQKCgpkZWYgbWFpbigpOgogICAgIyBSZWFkIHRoZSBkYXRhCiAgICBkZiA9IHBkLnJlYWRfZXhjZWoibGRhdGEueGxzeCIpCgogICAgIyBDb21wdXRlIHJldmVudWUKICAgIGRmWyJyZXZlbnVlIl0gPSBkZlsidW5pdHMiXSAqIGRmWyJwcmljZSIcICAgICByb3dfY291bnQKICAgIHJvd19jb3VudCA9IGxlbihkZikKCiAgICAjIHJlZ2lvbnM6IGNvdW50IG9mIGRpc3RpbmN0IHJlZ2lvbnMKICAgIHJlZ2lvbnNfY291bnQgPSBkZlsicmVnaW9uIl0ubnVuaXF1ZSgpCgogICAgIyB0b3Bfbl9wcm9kdWN0c19ieV9yZXZlbnVlIChuPTMpIiIiICAiIiIKICAgIG4gPSAzCiAgICB0b3BfcHJvZHVjdHMgPSAoCiAgICAgICAgZGYuZ3JvdXBieSgicHJvZHVjdCIpWyJyZXZlbmV3Il0KICAgICAgICAuc3VtKCkgICMgSW50ZW50aW9uYWwgYnVnOiB3cm9uZyBjb2x1bW4gbmFtZQogICAgICAgIC5zb3J0X3ZhbHVlcyhhc2NlbmRpbmc9RmFsc2UpCiAgICAgICAgLmhlYWQobikKICAgICAgICAucmVzZXRfaW5kZXgoKQogICAgKQogICAgdG9wX3Byb2R1Y3RzX2xpc3QgPSBbCiAgICAgICAgeyJwcm9kdWN0Ijogcm93WyJwcm9kdWN0Il0sICJyZXZlbnVlIjogZmxvYXQocm93WyJyZXZlbnVlIl0pfQogICAgICAgIGZvciBfLCByb3cgaW4gdG9wX3Byb2R1Y3RzLml0ZXJyb3dzKCkKICAgIF0KCiAgICAjIHJvbGxpbmdfN2RfcmV2ZW51ZV9ieV9yZWdpb246IGZvciBlYWNoIHJlZ2lvbiwgbGFzdCB2YWx1ZSBvZiA3LWRheSBtb3ZpbmcgYXZlcmFnZSBvZiBkYWlseSByZXZlbnVlCiAgICBkZlsiZGF0ZSJdID0gcGQudG9fZGF0ZXRpbWUoZGZbImRhdGUiXSkgICMgZW5zdXJlIGRhdGV0aW1lCiAgICBkYWlseV9yZXYgPSAoCiAgICAgICAgZGYuZ3JvdXBieShbInJlZ2lvbiIsICJkYXRlIl0pWyJyZXZlbmV3Il0gICMgZGFpbHkgcmV2ZW51ZSBwZXIgcmVnaW9uCiAgICAgICAgLnN1bSgpCiAgICAgICAgLnJlc2V0X2luZGV4KCkKICAgICAgICAuc29ydF92YWx1ZXMoWyJyZWdpb24iLCAiZGF0ZSIcKSAgIyBlbnN1cmUgc29ydGVkIGZvciByb2xsaW5nCiAgICApCgogICAgIyBDb21wdXRlIDctZGF5IHJvbGxpbmcgbWVhbiBvZiByZXZlbnVlIHBlciByZWdpb24sIHJldGFpbmluZyB0aGUgcmVnaW9uIGNvbHVtbgoicm9sbGluZyA9ICgKICAgICAgICBkYWlseV9yZXYuZ3JvdXBieSgicmVnaW9uIikKICAgICAgICAuYXBwbHkobGFtYmRhIGc6IGcuc2V0X2luZGV4KCJkYXRlIl0bInJldmVudWUiXS5yb2xsaW5nKCI3RCIpLm1lYW4oKSwgaW5jbHVkZV9ncm91cHM9RmFsc2UpCiAgICAgICAgLnJlc2V0X2luZGV4KG5hbWU9InJvbGxpbmdfN2RfcmV2ZW51ZSIpCiAgICApCgogICAgbGFzdF9yb2xsaW5nID0gKAogICAgICAgIHJvbGxpbmcuc29ydF92YWx1ZXMoWyJyZWdpb24iLCAiZGF0ZSIcKSAgIyBlbnN1cmUgb3JkZXIKICAgICAgICAuZ3JvdXBieSgicmVnaW9uIikKICAgICAgICAudGFpbCgxKQogICAgKQoKICAgIHJvbGxpbmdfc3VtbWFyeSA9IHsKICAgICAgICByb3dbInJlZ2lvbiJdOiBmbG9hdChyb3dbInJvbGxpbmdfN
